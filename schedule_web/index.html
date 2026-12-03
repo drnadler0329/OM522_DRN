@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Schedule Lab</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <h1>Project Schedule Lab</h1>
+    <p>Compare project plans under uncertain durations and verify exported decisions.</p>
+    <nav aria-label="Tools">
+      <a href="#scheduler" id="scheduler-link">Scheduler</a>
+      <a href="#checker" id="checker-link">Checker</a>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <section id="scheduler" class="workspace">
+      <form id="run">
+        <h2>Experiment settings</h2>
+        <label>Instance folder
+          <select name="case_choice" required><option value="">Loading instances…</option></select>
+        </label>
+        <label hidden>Custom instance folder
+          <input name="custom_instance" placeholder="Enter the local folder path">
+        </label>
+        <label>Run mode
+          <select name="method">
+            <option value="">Compare both methods and simulate uncertainty</option>
+            <option value="baseline">CPM baseline only</option>
+            <option value="annealing">Simulated annealing only</option>
+          </select>
+        </label>
+        <div class="fields">
+          <label>Scenarios<input name="scenarios" type="number" min="1" value="30" required></label>
+          <label>Duration variation (± %)<input name="spread" type="number" min="0" step="any" value="25" required></label>
+          <label>Random seed<input name="seed" type="number" value="522" required></label>
+          <label>Annealing iterations<input name="iterations" type="number" min="1" value="3000" required></label>
+          <label>Replanning iterations<input name="replan_iterations" type="number" min="1" value="30" required></label>
+          <label>Deadline (optional days)<input name="deadline" type="number" min="0" step="any"></label>
+          <label>Start-shift threshold (days)<input name="stability_threshold" type="number" min="0" step="any" value="1" required></label>
+        </div>
+        <button>Run comparison</button>
+      </form>
+      <article>
+        <h2>Schedule comparison</h2>
+        <p class="status" role="status" id="run-status">Ready to run.</p>
+        <div id="run-result"></div>
+      </article>
+    </section>
+    <section id="checker" class="workspace" hidden>
+      <form id="check">
+        <h2>Decision inputs</h2>
+        <label>Saved scheduler decision
+          <select id="saved"><option value="">Choose a saved decision</option></select>
+        </label>
+        <label>Original instance folder
+          <select name="case_choice" required><option value="">Loading instances…</option></select>
+        </label>
+        <label hidden>Custom instance folder
+          <input name="custom_instance" placeholder="Enter the local folder path">
+        </label>
+        <label>Decision JSON path
+          <input name="decision" required placeholder="Enter the path to baseline.json or annealing.json">
+        </label>
+        <button>Check decision</button>
+      </form>
+      <article>
+        <h2>Validation results</h2>
+        <p class="status" role="status" id="check-status">Ready to check a whole-day decision.</p>
+        <div id="check-result"></div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

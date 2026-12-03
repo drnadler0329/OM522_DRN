@@ -1,0 +1,387 @@
+{
+  "input_dir": "option_04_resource_constrained_project_scheduling/development_medium",
+  "settings": {
+    "scenarios": 30,
+    "spread": 0.25,
+    "seed": 522,
+    "iterations": 3000,
+    "deadline": null,
+    "stability_threshold": 1.0,
+    "replan_iterations": 30
+  },
+  "status": "complete",
+  "output_dir": "uncertainty",
+  "duration_model": "Independent uniform factor from 1 - spread to 1 + spread",
+  "execution_policy": "Fixed plans execute in planned-start order, ties by activity ID",
+  "replanning_policy": "Start from each method's plan; revise once, at the first observed duration overrun with work left to start. Freeze running and completed work; estimate unfinished durations from nominal durations and elapsed time. Dispatch using observed releases.",
+  "capacity_model": "Fixed crew and equipment capacities",
+  "annealing_search": {
+    "iterations_requested": 3000,
+    "iterations_completed": 3000,
+    "stop_reason": "iteration_count",
+    "accepted_moves": 1092,
+    "accepted_worse_moves": 36,
+    "schedule_evaluations": 1452
+  },
+  "critical_path": [
+    "A001",
+    "A004",
+    "A005",
+    "A007",
+    "A010",
+    "A011",
+    "A014",
+    "A016",
+    "A017",
+    "A020",
+    "A022",
+    "A024",
+    "A029",
+    "A032",
+    "A036",
+    "A037",
+    "A040",
+    "A041",
+    "A044",
+    "A045"
+  ],
+  "nominal": {
+    "baseline": {
+      "makespan": 191,
+      "activities_completed": 45,
+      "weighted_milestone_delay": 153,
+      "late_milestones": 1,
+      "milestones": 6,
+      "cpm_duration": 132,
+      "cpm_gap": 59,
+      "checker_seconds": 0.00667180004529655,
+      "schedule_seconds": 0.0018025999888777733,
+      "execution_order": [
+        "A001",
+        "A002",
+        "A004",
+        "A005",
+        "A009",
+        "A007",
+        "A010",
+        "A012",
+        "A011",
+        "A013",
+        "A014",
+        "A006",
+        "A016",
+        "A015",
+        "A017",
+        "A020",
+        "A022",
+        "A018",
+        "A021",
+        "A023",
+        "A024",
+        "A025",
+        "A029",
+        "A030",
+        "A026",
+        "A032",
+        "A027",
+        "A033",
+        "A036",
+        "A035",
+        "A037",
+        "A039",
+        "A040",
+        "A041",
+        "A043",
+        "A003",
+        "A042",
+        "A044",
+        "A008",
+        "A034",
+        "A045",
+        "A038",
+        "A031",
+        "A019",
+        "A028"
+      ]
+    },
+    "annealing": {
+      "makespan": 174,
+      "activities_completed": 45,
+      "weighted_milestone_delay": 0,
+      "late_milestones": 0,
+      "milestones": 6,
+      "cpm_duration": 132,
+      "cpm_gap": 42,
+      "checker_seconds": 0.00793580012395978,
+      "schedule_seconds": 1.5159976000431925,
+      "execution_order": [
+        "A001",
+        "A002",
+        "A004",
+        "A005",
+        "A009",
+        "A007",
+        "A010",
+        "A012",
+        "A015",
+        "A011",
+        "A014",
+        "A013",
+        "A006",
+        "A016",
+        "A017",
+        "A018",
+        "A020",
+        "A021",
+        "A022",
+        "A023",
+        "A024",
+        "A025",
+        "A029",
+        "A030",
+        "A003",
+        "A032",
+        "A035",
+        "A033",
+        "A036",
+        "A026",
+        "A037",
+        "A031",
+        "A028",
+        "A027",
+        "A039",
+        "A040",
+        "A038",
+        "A041",
+        "A043",
+        "A044",
+        "A042",
+        "A019",
+        "A034",
+        "A008",
+        "A045"
+      ]
+    }
+  },
+  "risk": {
+    "baseline": {
+      "makespan": {
+        "mean": 191.05158240587673,
+        "median": 190.4788046160195,
+        "p90": 197.01531638817644,
+        "minimum": 180.36978517892663,
+        "maximum": 202.33661750881953
+      },
+      "weighted_milestone_delay": {
+        "mean": 153.15474721763016,
+        "median": 151.43641384805846,
+        "p90": 171.04594916452933,
+        "minimum": 121.1093555367799,
+        "maximum": 187.0098525264586
+      },
+      "late_milestones": {
+        "mean": 1,
+        "median": 1.0,
+        "p90": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "cpm_gap": {
+        "mean": 58.84427525634305,
+        "median": 58.70455151595773,
+        "p90": 63.16995707891479,
+        "minimum": 51.43324900588334,
+        "maximum": 70.87860676934349
+      },
+      "starts_shifted": {
+        "mean": 30.9,
+        "median": 31.0,
+        "p90": 39,
+        "minimum": 20,
+        "maximum": 40
+      },
+      "probability_any_late_milestone": 1,
+      "probability_on_time": null,
+      "scenarios": 30,
+      "scenarios_with_violations": 0,
+      "scenarios_replanned": 0
+    },
+    "annealing": {
+      "makespan": {
+        "mean": 175.80797063417853,
+        "median": 174.80149228145183,
+        "p90": 180.53112243505737,
+        "minimum": 166.21744274155253,
+        "maximum": 184.77370123553723
+      },
+      "weighted_milestone_delay": {
+        "mean": 0,
+        "median": 0.0,
+        "p90": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "late_milestones": {
+        "mean": 0,
+        "median": 0.0,
+        "p90": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "cpm_gap": {
+        "mean": 43.60066348464487,
+        "median": 43.46421732237661,
+        "p90": 48.03905281201685,
+        "minimum": 35.81843243453221,
+        "maximum": 51.50353449762147
+      },
+      "starts_shifted": {
+        "mean": 29.933333333333334,
+        "median": 30.5,
+        "p90": 38,
+        "minimum": 17,
+        "maximum": 40
+      },
+      "probability_any_late_milestone": 0,
+      "probability_on_time": null,
+      "scenarios": 30,
+      "scenarios_with_violations": 0,
+      "scenarios_replanned": 0
+    },
+    "baseline_replanning": {
+      "makespan": {
+        "mean": 191.05158240587673,
+        "median": 190.4788046160195,
+        "p90": 197.01531638817644,
+        "minimum": 180.36978517892663,
+        "maximum": 202.33661750881953
+      },
+      "weighted_milestone_delay": {
+        "mean": 153.15474721763016,
+        "median": 151.43641384805846,
+        "p90": 171.04594916452933,
+        "minimum": 121.1093555367799,
+        "maximum": 187.0098525264586
+      },
+      "late_milestones": {
+        "mean": 1,
+        "median": 1.0,
+        "p90": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "cpm_gap": {
+        "mean": 58.84427525634305,
+        "median": 58.70455151595773,
+        "p90": 63.16995707891479,
+        "minimum": 51.43324900588334,
+        "maximum": 70.87860676934349
+      },
+      "starts_shifted": {
+        "mean": 30.9,
+        "median": 31.0,
+        "p90": 39,
+        "minimum": 20,
+        "maximum": 40
+      },
+      "probability_any_late_milestone": 1,
+      "probability_on_time": null,
+      "scenarios": 30,
+      "scenarios_with_violations": 0,
+      "scenarios_replanned": 30
+    },
+    "replanning": {
+      "makespan": {
+        "mean": 188.2032968974325,
+        "median": 188.23439484985676,
+        "p90": 196.07988417350677,
+        "minimum": 173.95674085318407,
+        "maximum": 202.33661750881953
+      },
+      "weighted_milestone_delay": {
+        "mean": 125.57792525091388,
+        "median": 127.53463608955728,
+        "p90": 149.69312522269075,
+        "minimum": 92.69251197948034,
+        "maximum": 171.04594916452933
+      },
+      "late_milestones": {
+        "mean": 1,
+        "median": 1.0,
+        "p90": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "cpm_gap": {
+        "mean": 55.99598974789882,
+        "median": 56.31452852786161,
+        "p90": 61.24190800768807,
+        "minimum": 46.629141720365595,
+        "maximum": 70.87860676934349
+      },
+      "starts_shifted": {
+        "mean": 36.1,
+        "median": 36.0,
+        "p90": 39,
+        "minimum": 32,
+        "maximum": 40
+      },
+      "probability_any_late_milestone": 1,
+      "probability_on_time": null,
+      "scenarios": 30,
+      "scenarios_with_violations": 0,
+      "scenarios_replanned": 30
+    }
+  },
+  "paired_comparison": {
+    "baseline_minus_annealing_days": {
+      "mean": 15.24361177169818,
+      "median": 15.817481116142275,
+      "p90": 17.56703981401671,
+      "minimum": 11.562659026431305,
+      "maximum": 19.928342296223548
+    },
+    "probability_annealing_faster": 1,
+    "probability_tie": 0
+  },
+  "replanning_comparison": {
+    "baseline": {
+      "scenarios": 30,
+      "days_recovered": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "probability_replanning_faster": 0
+    },
+    "annealing": {
+      "scenarios": 30,
+      "days_recovered": {
+        "mean": -12.395326263253947,
+        "median": -12.069154529991877,
+        "p90": -7.427173239070129,
+        "minimum": -19.928342296223548,
+        "maximum": -4.461310518375001
+      },
+      "probability_replanning_faster": 0
+    }
+  },
+  "recommendation": "annealing",
+  "recommendation_basis": "Nominal makespan, then weighted milestone delay, then number of late milestones",
+  "policy_recommendation": {
+    "decision_owner": "Project manager",
+    "policy": "annealing",
+    "mean_days_saved_against_baseline": 15.243611771698198,
+    "p90_completion_days": 180.53112243505737,
+    "mean_starts_shifted": 29.933333333333334,
+    "evidence_scenarios": 30,
+    "operating_conditions": "Independent duration factors within \u00b125.0%; fixed capacities",
+    "review_trigger": "Reassess if durations move outside the tested range, delays are correlated, or available crews or equipment change."
+  },
+  "scenario_seconds": 1.834589800098911,
+  "scenario_validation_seconds": 0.031827901024371386,
+  "scenario_schedules_checked": 120,
+  "elapsed_seconds": 8.130854199873284
+}

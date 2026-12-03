@@ -1,0 +1,20 @@
+[workspace]
+channels = ["conda-forge"]
+name = "option_04_resource_constrained_project_scheduling"
+platforms = ["win-64", "linux-64", "osx-arm64", "osx-64"]
+version = "0.1.0"
+
+[tasks]
+browser = { cmd = "python -B schedule_browser.py", description = "Open the scheduler and checker in your browser" }
+solve = { cmd = "python -B grading_workflow.py solve", description = "Generate and independently verify one held-out decision" }
+reproduce = { cmd = "python -B grading_workflow.py reproduce", description = "Regenerate the deterministic and uncertainty comparisons" }
+test = { cmd = "python -B -m unittest discover -s tests -v", description = "Run project validation and regression tests" }
+
+[dependencies]
+python = ">=3.14.10,<3.15"
+polars = ">=2.1.0,<3"
+marimo = ">=0.25.1,<0.26"
+pyarrow = ">=25.0.0,<26"
+matplotlib = ">=3.11.2,<4"
+seaborn = ">=0.13.2,<0.14"
+networkx = ">=3.7,<4"

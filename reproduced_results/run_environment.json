@@ -1,0 +1,21 @@
+{
+  "generated_utc": "2026-12-02T17:48:12.230993+00:00",
+  "system": "Windows",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "python": "3.14.10",
+  "environment": "Pixi default (locked dependencies)",
+  "annealing_search_cap_seconds": 120,
+  "annealing_iterations": 3000,
+  "seeds": [
+    522,
+    523,
+    524,
+    525,
+    526
+  ],
+  "scheduling_time": "Excludes input loading, decision writing, and independent checking.",
+  "checker_time": "Reports the standalone checker's own elapsed time separately.",
+  "scenario_experiment_case": "development_medium",
+  "scenarios_per_policy": 30
+}

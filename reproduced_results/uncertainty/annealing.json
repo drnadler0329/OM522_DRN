@@ -1,0 +1,229 @@
+{
+  "schedule": [
+    {
+      "activity_id": "A001",
+      "start": 0,
+      "completion": 4
+    },
+    {
+      "activity_id": "A002",
+      "start": 0,
+      "completion": 2
+    },
+    {
+      "activity_id": "A004",
+      "start": 4,
+      "completion": 6
+    },
+    {
+      "activity_id": "A005",
+      "start": 6,
+      "completion": 12
+    },
+    {
+      "activity_id": "A009",
+      "start": 6,
+      "completion": 14
+    },
+    {
+      "activity_id": "A007",
+      "start": 12,
+      "completion": 20
+    },
+    {
+      "activity_id": "A010",
+      "start": 20,
+      "completion": 29
+    },
+    {
+      "activity_id": "A012",
+      "start": 20,
+      "completion": 28
+    },
+    {
+      "activity_id": "A015",
+      "start": 29,
+      "completion": 36
+    },
+    {
+      "activity_id": "A011",
+      "start": 36,
+      "completion": 39
+    },
+    {
+      "activity_id": "A014",
+      "start": 39,
+      "completion": 41
+    },
+    {
+      "activity_id": "A013",
+      "start": 41,
+      "completion": 44
+    },
+    {
+      "activity_id": "A006",
+      "start": 44,
+      "completion": 50
+    },
+    {
+      "activity_id": "A016",
+      "start": 44,
+      "completion": 52
+    },
+    {
+      "activity_id": "A017",
+      "start": 52,
+      "completion": 57
+    },
+    {
+      "activity_id": "A018",
+      "start": 57,
+      "completion": 59
+    },
+    {
+      "activity_id": "A020",
+      "start": 59,
+      "completion": 68
+    },
+    {
+      "activity_id": "A021",
+      "start": 68,
+      "completion": 73
+    },
+    {
+      "activity_id": "A022",
+      "start": 73,
+      "completion": 83
+    },
+    {
+      "activity_id": "A023",
+      "start": 73,
+      "completion": 80
+    },
+    {
+      "activity_id": "A024",
+      "start": 83,
+      "completion": 92
+    },
+    {
+      "activity_id": "A025",
+      "start": 83,
+      "completion": 93
+    },
+    {
+      "activity_id": "A029",
+      "start": 92,
+      "completion": 101
+    },
+    {
+      "activity_id": "A030",
+      "start": 93,
+      "completion": 99
+    },
+    {
+      "activity_id": "A003",
+      "start": 99,
+      "completion": 107
+    },
+    {
+      "activity_id": "A032",
+      "start": 101,
+      "completion": 106
+    },
+    {
+      "activity_id": "A035",
+      "start": 106,
+      "completion": 110
+    },
+    {
+      "activity_id": "A033",
+      "start": 107,
+      "completion": 110
+    },
+    {
+      "activity_id": "A036",
+      "start": 110,
+      "completion": 118
+    },
+    {
+      "activity_id": "A026",
+      "start": 118,
+      "completion": 121
+    },
+    {
+      "activity_id": "A037",
+      "start": 118,
+      "completion": 123
+    },
+    {
+      "activity_id": "A031",
+      "start": 121,
+      "completion": 125
+    },
+    {
+      "activity_id": "A028",
+      "start": 123,
+      "completion": 128
+    },
+    {
+      "activity_id": "A027",
+      "start": 125,
+      "completion": 132
+    },
+    {
+      "activity_id": "A039",
+      "start": 125,
+      "completion": 128
+    },
+    {
+      "activity_id": "A040",
+      "start": 128,
+      "completion": 138
+    },
+    {
+      "activity_id": "A038",
+      "start": 138,
+      "completion": 147
+    },
+    {
+      "activity_id": "A041",
+      "start": 138,
+      "completion": 143
+    },
+    {
+      "activity_id": "A043",
+      "start": 143,
+      "completion": 152
+    },
+    {
+      "activity_id": "A044",
+      "start": 147,
+      "completion": 156
+    },
+    {
+      "activity_id": "A042",
+      "start": 152,
+      "completion": 159
+    },
+    {
+      "activity_id": "A019",
+      "start": 156,
+      "completion": 164
+    },
+    {
+      "activity_id": "A034",
+      "start": 159,
+      "completion": 167
+    },
+    {
+      "activity_id": "A008",
+      "start": 164,
+      "completion": 174
+    },
+    {
+      "activity_id": "A045",
+      "start": 167,
+      "completion": 173
+    }
+  ]
+}

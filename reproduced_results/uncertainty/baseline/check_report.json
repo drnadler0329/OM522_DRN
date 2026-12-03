@@ -1,0 +1,23 @@
+{
+  "checker": "option4_standalone_checker",
+  "input_dir": "option_04_resource_constrained_project_scheduling/development_medium",
+  "decision_file": "decision.json",
+  "tolerance": "1E-8",
+  "status": "valid",
+  "feasible": true,
+  "errors": [],
+  "metrics": {
+    "makespan": 191,
+    "activities_completed": 45,
+    "weighted_milestone_delay": 153,
+    "late_milestones": 1,
+    "milestones": 6,
+    "cpm_duration": 132,
+    "cpm_gap": 59
+  },
+  "resource_peaks": {
+    "CREW": 6,
+    "EQUIPMENT": 4
+  },
+  "checker_seconds": 0.00667180004529655
+}
