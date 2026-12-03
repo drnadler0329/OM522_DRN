@@ -86,12 +86,12 @@ def scheduling_core():
     class InfeasibleError(ValueError):
         """Valid input with evidence that no feasible schedule exists."""
 
-    def _rows(folder, filename, columns, optional=()):
+    def _rows(folder, filename, columns, optional=(), optional_headers=()):
         """Apply the published schema directly; schema.json is not required input."""
         with (folder / filename).open(newline='', encoding='utf-8-sig') as stream:
             reader = csv.DictReader(stream)
             headers = reader.fieldnames or []
-            missing = set(columns) - set(headers)
+            missing = set(columns) - set(headers) - set(optional_headers)
             if missing or len(headers) != len(set(headers)):
                 raise ValueError(f'{filename}: missing columns {sorted(missing)} or duplicate column headers')
             for line, row in enumerate(reader, 2):
@@ -118,7 +118,7 @@ def scheduling_core():
         """Validate all four CSVs without editing them or trusting row counts."""
         folder = Path(folder)
         tasks, capacities = ({}, {})
-        for line, row in _rows(folder, 'activities.csv', {'activity_id': str, 'duration': int, 'milestone_due': int, 'priority_weight': int, 'locked_start': int}, optional=('milestone_due', 'locked_start')):
+        for line, row in _rows(folder, 'activities.csv', {'activity_id': str, 'duration': int, 'milestone_due': int, 'priority_weight': int, 'locked_start': int}, optional=('milestone_due', 'locked_start'), optional_headers=('locked_start',)):
             task = row['activity_id']
             label = f'activities.csv, file line {line}'
             if task in tasks:
@@ -523,8 +523,7 @@ def load_notebook_data(instance, load_instance, pl, ROOT, notebook_ready):
     activities = pl.read_csv(
         data_directory / "activities.csv",
         schema_overrides={"activity_id": pl.String, "duration": pl.Float64,
-                          "milestone_due": pl.Float64, "priority_weight": pl.Float64,
-                          "locked_start": pl.Float64},
+                          "milestone_due": pl.Float64, "priority_weight": pl.Float64},
     )
     precedence = pl.read_csv(data_directory / "precedence.csv").unique(maintain_order=True)
     resource_requirements = pl.read_csv(data_directory / "resource_requirements.csv")

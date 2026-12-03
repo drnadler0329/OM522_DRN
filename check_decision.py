@@ -31,7 +31,7 @@ with app.setup:
         pass
 
 
-    def read_table(folder, filename, columns, nullable=()):
+    def read_table(folder, filename, columns, nullable=(), optional_headers=()):
         """Published CSV schema, independent of any solver's loader or schema file."""
         path = folder / filename
         try:
@@ -40,7 +40,7 @@ with app.setup:
                 headers = reader.fieldnames or []
                 if len(headers) != len(set(headers)):
                     raise InputError(f"{filename}: duplicate column headers")
-                missing = set(columns) - set(headers)
+                missing = set(columns) - set(headers) - set(optional_headers)
                 if missing:
                     raise InputError(f"{filename}: missing columns {sorted(missing)}")
                 for row in reader:
@@ -49,6 +49,9 @@ with app.setup:
                         raise InputError(f"{label}: too many fields")
                     values = {}
                     for column, kind in columns.items():
+                        if column not in headers and column in optional_headers:
+                            values[column] = None
+                            continue
                         value = row.get(column)
                         location = f"{label}, column {column}"
                         if value is None:
@@ -79,7 +82,7 @@ with app.setup:
         for label, row in read_table(folder, "activities.csv", {
             "activity_id": str, "duration": int, "milestone_due": int,
             "priority_weight": int, "locked_start": int,
-        }, nullable=("milestone_due", "locked_start")):
+        }, nullable=("milestone_due", "locked_start"), optional_headers=("locked_start",)):
             task = row["activity_id"]
             if task in tasks:
                 raise InputError(f"{label}, column activity_id: duplicate ID {task!r}")

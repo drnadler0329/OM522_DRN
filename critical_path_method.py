@@ -42,11 +42,11 @@ def scheduling_core():
         """Load identifiers by value, deduplicating repeated precedence rows."""
         folder = Path(folder)
         tasks = {}
-        for row in read_csv(folder / "activities.csv", ["activity_id", "duration", "milestone_due", "priority_weight", "locked_start"]):
+        for row in read_csv(folder / "activities.csv", ["activity_id", "duration", "milestone_due", "priority_weight"]):
             task = row["activity_id"]
             if not task or task in tasks:
                 raise ValueError(f"Empty or duplicate activity identifier: {task!r}")
-            if row["locked_start"].strip():
+            if (row.get("locked_start") or "").strip():
                 raise ValueError("Locked starts are outside this solver's scope; expected an empty locked_start column.")
             tasks[task] = {
                 "duration": number(row["duration"], f"{task} duration", positive=True),
@@ -301,8 +301,7 @@ def load_notebook_data(instance, load_project, pl, ROOT, notebook_ready):
     activities = pl.read_csv(
         data_directory / "activities.csv",
         schema_overrides={"activity_id": pl.String, "duration": pl.Float64,
-                          "milestone_due": pl.Float64, "priority_weight": pl.Float64,
-                          "locked_start": pl.Float64},
+                          "milestone_due": pl.Float64, "priority_weight": pl.Float64},
     )
     precedence = pl.read_csv(data_directory / "precedence.csv").unique(maintain_order=True)
     resource_requirements = pl.read_csv(data_directory / "resource_requirements.csv")
