@@ -30,7 +30,7 @@ Open any file listed below with `pixi run --locked marimo edit PATH`. Use `marim
 
 ## Grading commands
 
-The commands below run from the repository root. The browser is optional for grading.
+The commands below run from the repository root. The grading commands include --locked so Pixi uses the dependency versions recorded in the submitted pixi.lock. If pixi.toml and pixi.lock are out of sync, Pixi stops and reports the mismatch. This runs the project with the same dependency versions tested.
 
 | Purpose | Command |
 |---|---|
