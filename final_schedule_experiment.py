@@ -147,7 +147,7 @@ with app.setup(hide_code=True):
                            for task, duration in durations.items()}
 
 
-    def plot_scenarios(path, groups):
+    def plot_scenarios(path, groups, measure, ylabel):
         from matplotlib.figure import Figure
 
         figure = Figure(figsize=(10, 4.5), layout="constrained")
@@ -159,9 +159,9 @@ with app.setup(hide_code=True):
             ("replanning", "Annealing with replanning", "#08796b", "--"),
         ):
             rows = groups[policy]
-            axes.plot([row["scenario"] for row in rows], [row["makespan"] for row in rows],
+            axes.plot([row["scenario"] for row in rows], [row[measure] for row in rows],
                       label=label, color=color, linestyle=style, linewidth=1.2)
-        axes.set(xlabel="Paired scenario", ylabel="Project completion (working days)")
+        axes.set(xlabel="Paired scenario", ylabel=ylabel)
         axes.grid(alpha=0.22)
         axes.legend(loc="lower center", bbox_to_anchor=(0.5, 1.03), ncols=2)
         figure.savefig(path)
@@ -319,7 +319,10 @@ with app.setup(hide_code=True):
             core.write_csv(destination / "scenario_metrics.csv", scenario_metrics, list(scenario_metrics[0]))
             groups = {policy: scenario_metrics[index::len(POLICIES)]
                       for index, policy in enumerate(POLICIES)}
-            plot_scenarios(destination / "scenario_comparison.png", groups)
+            plot_scenarios(destination / "scenario_comparison.png", groups,
+                           "makespan", "Project completion (working days)")
+            plot_scenarios(destination / "milestone_delay_comparison.png", groups,
+                           "weighted_milestone_delay", "Weighted milestone delay (priority-weighted days)")
             summary["risk"] = {}
             for method, rows in groups.items():
                 summary["risk"][method] = {

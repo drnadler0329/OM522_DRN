@@ -28,6 +28,7 @@ with app.setup(hide_code=True):
               "resource_capacities.csv")
     ARTIFACTS = ("baseline.json", "annealing.json", "summary.json", "scenario_inputs.csv",
                  "scenario_metrics.csv", "scenario_schedules.csv", "scenario_comparison.png",
+                 "milestone_delay_comparison.png",
                  "annealing_history.csv", *(f"{method}/{name}"
                  for method in ("baseline", "annealing")
                  for name in ("decision.json", "schedule.csv", "check_report.json")))
@@ -90,7 +91,8 @@ with app.setup(hide_code=True):
             if group == "runs":
                 run, _, artifact = relative.partition("/")
                 if run and "/" not in run and run not in (".", "..") and artifact in ARTIFACTS:
-                    self.download(OUTPUT, relative, inline=artifact == "scenario_comparison.png"
+                    self.download(OUTPUT, relative, inline=artifact in
+                                  ("scenario_comparison.png", "milestone_delay_comparison.png")
                                   and urlsplit(self.path).query == "inline=1")
                     return
             if group == "checks" and "/" not in relative and relative.endswith(".json"):

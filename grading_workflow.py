@@ -73,6 +73,8 @@ with app.setup(hide_code=True):
                     for filename in ("schedule.csv", "annealing_history.csv", "decision.json"):
                         shutil.copyfile(staging / filename, output / filename)
                 code = 0 if summary["status"] in ("feasible", "infeasible") else 2
+                if summary["status"] == "infeasible":
+                    summary["message"] = "no feasible decision found"
             except subprocess.TimeoutExpired:
                 summary, code = {"status": "no feasible decision found",
                                  "message": "Whole-command safety limit reached."}, 0

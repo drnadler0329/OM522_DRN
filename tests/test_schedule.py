@@ -63,11 +63,20 @@ with app.setup(hide_code=True):
                 self.assertIn("activities.csv", report["message"])
                 self.assertIn("activity_id", report["message"])
 
-        def test_held_out_command_accepts_renamed_copy(self):
+        def test_held_out_command_accepts_revised_input_without_locked_start(self):
             with tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
                 instance = root / "new_instance"
                 shutil.copytree(DATA / "hand_checkable", instance)
+                activities = instance / "activities.csv"
+                with activities.open(newline="", encoding="utf-8-sig") as stream:
+                    reader = csv.DictReader(stream)
+                    fields = [field for field in reader.fieldnames if field != "locked_start"]
+                    rows = list(reader)
+                with activities.open("w", newline="", encoding="utf-8") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
+                    writer.writeheader()
+                    writer.writerows(rows)
                 output = root / "grading"
                 self.assertEqual(held_out(instance, output), 0)
                 decision = json.loads((output / "decision.json").read_text())
@@ -100,6 +109,7 @@ with app.setup(hide_code=True):
                 self.assertFalse((output / "decision.json").exists())
                 report = json.loads((output / "summary.json").read_text())
                 self.assertEqual(report["status"], "infeasible")
+                self.assertEqual(report["message"], "no feasible decision found")
                 self.assertIn("capacity", report["evidence"])
                 experiment = run_experiment(DATA / "edge_case", Settings(), Path(folder) / "experiment")
                 self.assertEqual(experiment["status"], "infeasible")
@@ -163,6 +173,7 @@ with app.setup(hide_code=True):
                 self.assertEqual(seen, {(policy, *key) for policy in POLICIES for key in inputs})
                 self.assertEqual(report["scenario_schedules_checked"], 30 * len(POLICIES))
                 self.assertTrue((run / "scenario_comparison.png").read_bytes().startswith(b"\x89PNG"))
+                self.assertTrue((run / "milestone_delay_comparison.png").read_bytes().startswith(b"\x89PNG"))
                 self.assertTrue(all(not row["scenarios_with_violations"] for row in report["risk"].values()))
 
     if __name__ == "__main__" and not mo.running_in_notebook():
