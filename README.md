@@ -113,13 +113,3 @@ Both methods can make one revision at the first observed duration overrun if any
 ## Verification and AI disclosure
 
 OpenAI Codex assisted with the browser interface, scenario generation, fixed-plan replay, optional replanning, grading commands, and automated tests. The independent checker recomputes feasibility and measures directly from the input and exported decision. Run `pixi run --locked test` to verify the required worked-example match, infeasible edge-case response, and rejection of a missing required column. Additional tests cover revised files without `locked_start`, fractional resource handoffs, scenario pairing, and replanning with only observed information.
-
-## Final video and submission
-
-Submit the **repository link** and **unlisted YouTube video link** through Blackboard. The video must be viewable without requesting access, stay available through grading, and run at most **15 minutes**. For a private repository, grant GitHub user `nkfreeman` access.
-
-- Show the app running on a fresh copy of a supplied instance, both methods and their exported decisions, and the independent checker.
-- Present the deterministic comparison and fixed-plan stress-test results. Explain the recommendation and one limitation that could change it.
-- Each member walks through one coding-agent-drafted component, identifies one thing that was wrong or unclear in the draft, and explains how the team checked it.
-
-Submit the peer evaluation separately if working on a team. Each student also submits the required reviews of the other teams' final videos.
